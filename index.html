@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خطط أسعارنا - خدمات التسويق الرقمي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+        
+        :root {
+            --primary-red: #e63946;
+            --primary-blue: #1d3557;
+            --light-bg: #f1faee;
+            --white: #f9f9f9;
+            --accent: #a8dadc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: var(--primary-blue);
+            line-height: 1.6;
+        }
+        
+        .login-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-red) 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .login-form {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 400px;
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 0.8rem;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-red));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .login-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: var(--primary-red);
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+        
+        .content {
+            display: none;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(to right, var(--primary-blue), var(--primary-red));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        
+        .service-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-title {
+            color: var(--primary-red);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .service-description {
+            margin-bottom: 1.2rem;
+            min-height: 80px;
+        }
+        
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 1rem 0;
+            padding: 0.5rem;
+            background-color: var(--accent);
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .service-details {
+            list-style-type: none;
+            margin-top: 1rem;
+        }
+        
+        .service-details li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .service-details li:last-child {
+            border-bottom: none;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-red) 100%);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .highlight h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background-color: var(--primary-blue);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* نافذة التحذير */
+        #warningModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .warning-content {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        
+        .warning-content h2 {
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+        
+        /* مؤشر عدم السماح */
+        .no-copy {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        /* استثناء لحقول الإدخال */
+        input, textarea {
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
+            -moz-user-select: auto !important;
+            -ms-user-select: auto !important;
+        }
+    </style>
+</head>
+<body class="no-copy">
+    <!-- نافذة التحذير -->
+    <div id="warningModal">
+        <div class="warning-content">
+            <h2>تحذير أمني</h2>
+            <p>هذا الإجراء غير مسموح به لحماية محتويات الصفحة.</p>
+            <button onclick="document.getElementById('warningModal').style.display = 'none'" style="margin-top: 1rem; padding: 0.5rem 1.5rem; background-color: var(--primary-blue); color: white; border: none; border-radius: 5px; cursor: pointer;">موافق</button>
+        </div>
+    </div>
+
+    <div class="login-container" id="loginContainer">
+        <div class="login-form">
+            <h2>الوصول إلى خطط الأسعار</h2>
+            <div class="form-group">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" placeholder="أدخل أي اسم مستخدم">
+            </div>
+            <div class="form-group">
+                <label for="password">الرمز السري</label>
+                <input type="password" id="password" placeholder="أدخل الرمز السري">
+            </div>
+            <button class="login-btn" onclick="checkLogin()">دخول</button>
+            <p class="error-message" id="errorMessage">الرمز السري غير صحيح. الرجاء المحاولة مرة أخرى.</p>
+        </div>
+    </div>
+
+    <div class="content" id="mainContent">
+        <header>
+            <h1>بيان خطط أسعار خدمات التسويق الرقمي</h1>
+            <p>      البيان دا قابل للتغيير   </p>
+        </header>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <h3 class="service-title">إدارة المنصات</h3>
+                <div class="service-description">
+                    خدمة إدارة متكاملة لمنصات التواصل الاجتماعي مع إنشاء محتوى تفاعلي
+                </div>
+                <div class="service-price">منصتان: $50-100/شهري</div>
+                <div class="service-price">3 منصات: $150-200/شهري</div>
+                <div class="service-price">منصات متعددة: $500-700/شهري</div>
+                <ul class="service-details">
+                    <li>إدارة فيسبوك وإنستجرام</li>
+                    <li>إنشاء ونشر البوستات</li>
+                    <li>إستوري يومي</li>
+                    <li>الرد على التعليقات والرسائل</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3 class="service-title">خدمات الجرافيك</h3>
+                <div class="service-description">
+                    تصميم جرافيك إحترافي للمنصات الإلكترونية والمواد التسويقية
+                </div>
+                <div class="service-price">$100-50 لـ 10 تصاميم</div>
+                <ul class="service-details">
+                    <li>تصاميم احترافية لعروض البوستات</li>
+                    <li>تصاميم متوافقة مع هوية العلامة التجارية</li>
+                    <li>تنسيقات متناسبة مع جميع المنصات</li>
+                    <li>تسليم في صيغ متعددة</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3 class="service-title">مونتاج الفيديوهات</h3>
+                <div class="service-description">
+                    خدمة مونتاج احترافية للفيديوهات القصيرة والريلز الجذابة
+                </div>
+                <div class="service-price">$100-10  (30 ثانية) للفيديو الريلز الواحد</div>
+                <ul class="service-details">
+                    <li>مونتاج فيديوهات ريليزية جذابة</li>
+                    <li>إضافة تأثيرات ونصوص وصوت</li>
+                    <li>تحسين الجودة لتتناسب مع المنصات</li>
+                    <li>تسليم في الوقت المتفق عليه</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3 class="service-title">خدمات التصوير</h3>
+                <div class="service-description">
+                    جلسات تصوير احترافية لإنتاج محتوى مرئي عالي الجودة
+                </div>
+                <div class="service-price">$300-200 ( حسب المكان + بالتصاميم + بالمونتاج)</div>
+                <ul class="service-details">
+                    <li>تصوير فيديو + صور احترافية</li>
+                    <li>20-50 صورة احترافية</li>
+                    <li>5 فيديوهات قصيرة</li>
+                    <li>معالجة وتحرير الصور والفيديوهات</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3 class="service-title">تحسين محركات البحث (SEO)</h3>
+                <div class="service-description">
+                    تحسين موقعك الإلكتروني لتحسين ظهوره في نتائج محركات البحث
+                </div>
+                <div class="service-price">$   20     ( هنتكلم فيها)</div>
+                <ul class="service-details">
+                    <li>تحسين الصفحات الرئيسية</li>
+                    <li>تحسين سرعة الموقع</li>
+                    <li>تحسين تجربة المستخدم</li>
+                    <li>تحسين هيكل الموقع</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3 class="service-title">إدارة الإعلانات الممولة</h3>
+                <div class="service-description">
+                    إعداد وتنفيذ ومتابعة الحملات الإعلانية على منصات التواصل
+                </div>
+                <div class="service-price">$50-100 (بما في ذلك المتابعة والتقارير)</div>
+                <ul class="service-details">
+                    <li>إعداد الحملات الإعلانية</li>
+                    <li>استهداف الجمهور المناسب</li>
+                    <li>متابعة أداء الحملات</li>
+                    <li>تقارير أداء مفصلة</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <h3 class="service-title">كتابة المحتوى</h3>
+                <div class="service-description">
+                    كتابة محتوى احترافي وجذاب لموقعك ومنصات التواصل الاجتماعي
+                </div>
+                <div class="service-price">$200-100 لـ 10 مقالات</div>
+                <ul class="service-details">
+                    <li>مقالات بجودة عالية (600-800 كلمة)</li>
+                    <li>تحسين المحتوى لمحركات البحث</li>
+                    <li>مراعاة استراتيجية العلامة التجارية</li>
+                    <li>مراجعة وتدقيق المحتوى</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="highlight">
+            <h2>   Social Nest </h2>
+            <p> Let's fly together </p>
+        </div>
+        
+        <footer>
+            <p>© 2025 جميع الحقوق محفوظة | خدمات التسويق الرقمي</p>
+            <p>للاستفسار: 	socialnest.66ghz.com | 0115238909+</p>
+        </footer>
+    </div>
+
+    <script>
+        const correctPassword = "social nest plan";
+        
+        function checkLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            if (password === correctPassword) {
+                document.getElementById('loginContainer').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                
+                setTimeout(initAnimations, 100);
+            } else {
+                errorMessage.style.display = 'block';
+            }
+        }
+        
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkLogin();
+            }
+        });
+        
+        function initAnimations() {
+            const serviceCards = document.querySelectorAll('.service-card');
+            
+            function checkVisibility() {
+                serviceCards.forEach(card => {
+                    const rect = card.getBoundingClientRect();
+                    const isVisible = (rect.top <= (window.innerHeight - 100));
+                    
+                    if (isVisible) {
+                        card.classList.add('visible');
+                    }
+                });
+            }
+            
+            window.addEventListener('scroll', checkVisibility);
+            checkVisibility(); 
+        }
+        
+        // ========== كود الحماية ==========
+        
+        // منع فتح أدوات المطورين (F12)
+        document.addEventListener('keydown', function(e) {
+            // منع F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                showWarning();
+                return false;
+            }
+            
+            // منع Ctrl+Shift+I / Ctrl+Shift+J / Ctrl+U
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) {
+                e.preventDefault();
+                showWarning();
+                return false;
+            }
+            
+            // منع Ctrl+U
+            if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+                e.preventDefault();
+                showWarning();
+                return false;
+            }
+            
+            // منع右键菜单键
+            if (e.key === 'ContextMenu') {
+                e.preventDefault();
+                showWarning();
+                return false;
+            }
+            
+            // منع Ctrl+V (اللصق) في كل مكان ما عدا حقول الإدخال
+            if (e.ctrlKey && (e.key === 'V' || e.key === 'v')) {
+                const activeElement = document.activeElement;
+                if (!activeElement || (activeElement.tagName !== 'INPUT' && activeElement.tagName !== 'TEXTAREA')) {
+                    e.preventDefault();
+                    showWarning();
+                    return false;
+                }
+            }
+        });
+        
+        // منع النقر الأيمن
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+            showWarning();
+            return false;
+        });
+        
+        // منع سحب الصور والنصوص
+        document.addEventListener('dragstart', function(e) {
+            if (e.target.tagName === 'IMG' || e.target.tagName === 'A') {
+                e.preventDefault();
+                return false;
+            }
+        });
+        
+        // منع النسخ
+        document.addEventListener('copy', function(e) {
+            e.preventDefault();
+            showWarning();
+            return false;
+        });
+        
+        // منع القص
+        document.addEventListener('cut', function(e) {
+            e.preventDefault();
+            showWarning();
+            return false;
+        });
+        
+        // منع اللصق في المحتوى العام (مع السماح به في حقول الإدخال)
+        document.addEventListener('paste', function(e) {
+            const activeElement = document.activeElement;
+            if (!activeElement || (activeElement.tagName !== 'INPUT' && activeElement.tagName !== 'TEXTAREA')) {
+                e.preventDefault();
+                showWarning();
+                return false;
+            }
+        });
+        
+        // اكتشاف محاولة فتح أدوات المطورين عن طريق تغيير حجم النافذة
+        let windowWidth = window.innerWidth;
+        let windowHeight = window.innerHeight;
+        
+        setInterval(function() {
+            if (window.innerWidth !== windowWidth || window.innerHeight !== windowHeight) {
+                // تم تغيير حجم النافذة، قد يكون بسبب فتح أدوات المطورين
+                windowWidth = window.innerWidth;
+                windowHeight = window.innerHeight;
+                
+                // إذا كان العرض أقل (عند فتح أدوات المطورين على الجانب)
+                if (windowWidth < screen.availWidth) {
+                    showWarning();
+                }
+            }
+        }, 500);
+        
+        // اكتشاف فتح أدوات المطورين عن طريق debugger
+        setInterval(function() {
+            checkDevTools();
+        }, 1000);
+        
+        function checkDevTools() {
+            const start = performance.now();
+            debugger;
+            const end = performance.now();
+            
+            // إذا استغرق التنفيذ أكثر من 100ms، فمن المحتمل أن أدوات المطورين مفتوحة
+            if (end - start > 100) {
+                showWarning();
+                // إعادة توجيه أو إغلاق النافذة (اختياري)
+                // window.location.href = "about:blank";
+            }
+        }
+        
+        // عرض تحذير
+        function showWarning() {
+            document.getElementById('warningModal').style.display = 'flex';
+        }
+        
+        // حماية إضافية: منع فتح الكونسول عن طريق إعادة تعريف console.log
+        /*
+        console.log = function() {};
+        console.warn = function() {};
+        console.error = function() {};
+        console.info = function() {};
+        */
+    </script>
+</body>
+</html>
